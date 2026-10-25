@@ -112,7 +112,7 @@ export function GlobalGlowController() {
     };
 
     let currentLocation: string | null = null;
-    let currentColor = '#d4af37';
+    let _currentColor = '#d4af37';
 
     for (const gen of genKeys) {
       const genMembers = membersByGen[gen];
@@ -128,7 +128,7 @@ export function GlobalGlowController() {
           sequence.push({ type: 'NODE', id: member.id, color: targetColor });
           visitedMembers.add(member.id);
           currentLocation = member.id;
-          currentColor = targetColor;
+          _currentColor = targetColor;
         } else {
           const pathInfo = findShortestPath(currentLocation, member.id);
           
@@ -143,9 +143,9 @@ export function GlobalGlowController() {
               
               if (!isJunction && nextNodeId !== member.id) {
                 const mNode = nodeMap.get(nextNodeId);
-                let passedColor = targetColor;
+                const passedColor = targetColor;
                 if (mNode) {
-                   const mData = mNode.type === 'member' ? mNode.data.member : (mNode.data.members as any[]).find((x: any) => x.id === nextNodeId);
+                   const _mData = mNode.type === 'member' ? mNode.data.member : (mNode.data.members as any[]).find((x: any) => x.id === nextNodeId);
                    
                 }
                 sequence.push({ type: 'NODE', id: nextNodeId, color: passedColor });
@@ -156,13 +156,13 @@ export function GlobalGlowController() {
             sequence.push({ type: 'NODE', id: member.id, color: targetColor });
             visitedMembers.add(member.id);
             currentLocation = member.id;
-            currentColor = targetColor;
+            _currentColor = targetColor;
           } else {
             sequence.push({ type: 'NODE', id: 'JUMP', color: 'transparent' });
             sequence.push({ type: 'NODE', id: member.id, color: targetColor });
             visitedMembers.add(member.id);
             currentLocation = member.id;
-            currentColor = targetColor;
+            _currentColor = targetColor;
           }
         }
       }
@@ -257,7 +257,7 @@ export function GlobalGlowController() {
               if (step.type === 'EDGE') {
                 try {
                   length = el.getTotalLength();
-                } catch(e) {
+                } catch(_e) {
                   length = 2000;
                 }
               }

@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { toast } from 'sonner';
-import { Camera, X, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Camera, X, Loader2, Image as _ImageIcon } from 'lucide-react';
 import Image from 'next/image';
 import { GooglePhotosPicker } from '../members/google-photos-picker';
 

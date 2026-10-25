@@ -24,7 +24,7 @@ import Image from 'next/image';
 import { GenealogyEngine } from '@/domain/inference/genealogy-engine';
 import { useFamilyTreeRenderer } from '@/components/features/tree/family-tree-renderer';
 import { TreeExportMenu } from '@/components/features/tree/tree-export-menu';
-import { toast } from 'sonner';
+import { toast as _toast } from 'sonner';
 
 import { CoupleContainerNode } from '@/components/features/tree/couple-container-node';
 

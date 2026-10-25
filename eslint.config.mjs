@@ -17,6 +17,7 @@ const eslintConfig = defineConfig([
     "fix_*.js",
     "fix-*.js",
     "test-ui.mjs",
+    "test.js",
     // Legacy scripts (previously ignored via .eslintignore)
     "scripts/**",
   ]),

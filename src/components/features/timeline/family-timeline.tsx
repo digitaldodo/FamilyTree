@@ -57,7 +57,7 @@ function ChalkLine({ d, lineProgress, activity, drift }: { d: string; lineProgre
   );
 }
 
-function CinematicEventRow({ event, isEven, index, onEventClick, onAddContextualMemory, showYear, currentYear }: any) {
+function CinematicEventRow({ event, isEven, index: _index, onEventClick, onAddContextualMemory, showYear, currentYear }: any) {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   

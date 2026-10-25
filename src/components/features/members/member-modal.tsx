@@ -344,7 +344,7 @@ export function MemberModal({ readOnly = false }: MemberModalProps) {
                                             try {
                                               await updateMember(member.id, { imageUrl: m.url });
                                               toast.success('Profile photo updated');
-                                            } catch (error) {
+                                            } catch (_error) {
                                               toast.error('Failed to update profile photo');
                                             }
                                           }}
@@ -359,7 +359,7 @@ export function MemberModal({ readOnly = false }: MemberModalProps) {
                                               await fetch(`/api/media?id=${m.id}`, { method: 'DELETE' });
                                               toast.success('Photo removed');
                                               window.location.reload();
-                                            } catch (error) {
+                                            } catch (_error) {
                                               toast.error('Failed to remove photo');
                                             }
                                           }}

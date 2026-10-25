@@ -42,7 +42,7 @@ export async function GET(request: NextRequest, { params }: Params) {
     }
     
     const { id } = await params;
-    const { memory, error } = await checkPermission(id, session.user.id);
+    const { error } = await checkPermission(id, session.user.id);
     
     if (error === 'NOT_FOUND') return errorResponse('NOT_FOUND', 'Memory not found', 404);
     if (error === 'FORBIDDEN') return errorResponse('FORBIDDEN', 'Access denied', 403);

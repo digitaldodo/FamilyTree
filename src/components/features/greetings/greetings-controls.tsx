@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
+import { Textarea as _Textarea } from '@/components/ui/textarea';
 import { OccasionType, TemplateType } from '@/types/greetings';
 import { useMembers } from '@/hooks/use-members';
 import { GooglePhotosPicker } from '@/components/features/members/google-photos-picker';
@@ -604,7 +604,7 @@ export function GreetingsControls({ editor }: ControlsProps) {
                               });
                             }
                             toast.success('Photo added');
-                          } catch (err) {
+                          } catch (_err) {
                             toast.error('Upload failed');
                           } finally {
                             setIsUploading(false);

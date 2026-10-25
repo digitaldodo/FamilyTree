@@ -1,6 +1,6 @@
 import { useReducer, useCallback } from 'react';
 import {
-  GreetingState,
+  type GreetingState as _GreetingState,
   OccasionType,
   TemplateType,
   CanvasFormat,
