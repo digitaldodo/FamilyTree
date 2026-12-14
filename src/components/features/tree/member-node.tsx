@@ -34,7 +34,7 @@ function MemberNodeComponent({ data }: MemberNodeProps) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.25, ease: 'easeOut' }}
-      className="relative flex flex-col w-[190px] h-[250px]"
+      className="relative flex flex-col w-[212px] h-[280px]"
     >
       {/* Target handle for incoming parent connections */}
       <Handle
@@ -52,19 +52,19 @@ function MemberNodeComponent({ data }: MemberNodeProps) {
       />
 
       {/* Gold Flow Card Perimeter Animation */}
-      <svg className="absolute inset-0 pointer-events-none z-30" viewBox="0 0 190 250">
+      <svg className="absolute inset-0 pointer-events-none z-30" viewBox="0 0 212 280">
         <rect
           id={`glow-rect-${member.id}`}
           x="1"
           y="1"
-          width="188"
-          height="248"
-          rx="11"
+          width="210"
+          height="278"
+          rx="10"
           fill="none"
           stroke="var(--color-tree-gold, #d4af37)"
           strokeWidth="2"
           className="gold-flow-card-perimeter opacity-0 transition-opacity"
-          style={{ strokeDasharray: '864', strokeDashoffset: '864' }}
+          style={{ strokeDasharray: '976', strokeDashoffset: '976' }}
         />
       </svg>
 

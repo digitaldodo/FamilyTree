@@ -4,10 +4,20 @@ import { Node, Edge } from '@xyflow/react';
 import { FamilyGraph } from '@/domain/inference/genealogy-engine';
 import { safeGraph } from '@/lib/safe-helpers';
 
-export const LEVEL_HEIGHT = 450;
-export const NODE_WIDTH = 220;
-export const NODE_HEIGHT = 300;
-export const GAP = 80;
+import {
+  COUPLE_CONTAINER_WIDTH,
+  JUNCTION_SIZE,
+  LAYOUT_SCALE_X,
+  LAYOUT_SCALE_Y,
+  MEMBER_CARD_HEIGHT,
+  MEMBER_CARD_WIDTH,
+} from './connector-routing';
+import { repositionJunctionNodes } from './tree-routing-context';
+
+export const LEVEL_HEIGHT = Math.round(380 * LAYOUT_SCALE_Y);
+export const NODE_WIDTH = MEMBER_CARD_WIDTH;
+export const NODE_HEIGHT = MEMBER_CARD_HEIGHT;
+export const GAP = 74;
 
 interface FamilyTreeRendererProps {
   familyGraph: FamilyGraph;
@@ -35,7 +45,10 @@ export function useFamilyTreeRenderer(
 
     // 2. Generate React Flow Nodes for Members
     for (const node of graphNodes) {
-      const pos = { x: node.layoutHints?.x || 0, y: node.layoutHints?.y || 0 };
+      const pos = {
+        x: (node.layoutHints?.x || 0) * LAYOUT_SCALE_X,
+        y: (node.layoutHints?.y || 0) * LAYOUT_SCALE_Y,
+      };
 
       const isCouple = node.type === 'COUPLE_CONTAINER';
       minGlobalX = Math.min(minGlobalX, pos.x);
@@ -49,6 +62,7 @@ export function useFamilyTreeRenderer(
         id: node.id,
         type: isCouple ? 'coupleContainer' : 'member',
         position: { x: pos.x, y: pos.y },
+        zIndex: 10,
         data: isCouple
           ? {
               members: node.members,
@@ -78,13 +92,13 @@ export function useFamilyTreeRenderer(
         rfNodes.push({
           id: `lane-${level}`,
           type: 'generationLane',
-          position: { x: minGlobalX, y: level * LEVEL_HEIGHT - 60 },
+          position: { x: minGlobalX - 230, y: level * LEVEL_HEIGHT + 90 },
           data: {
             label: configuredName,
             generationId: dbGen?.id,
             isEditable: !readOnly,
-            width: 200,
-            height: 50,
+            width: 180,
+            height: 44,
             isEven: false,
           },
           zIndex: -2,
@@ -107,7 +121,7 @@ export function useFamilyTreeRenderer(
         sourceHandle: 'spouse',
         targetHandle: 'spouse-target',
         animated: false,
-        zIndex: 1,
+        zIndex: 0,
         data: { type: 'SPOUSE' },
         style: { stroke: 'var(--color-tree-spouse)', strokeWidth: 2 },
       });
@@ -137,30 +151,39 @@ export function useFamilyTreeRenderer(
     parentGroups.forEach(({ parents, children }, pKey) => {
       if (parents.length === 0 || children.length === 0) return;
 
-      // Calculate junction position (center of parents, below them)
+      // Calculate initial junction position (repositionJunctionNodes refines immediately below)
       let sumX = 0;
       let maxY = 0;
       parents.forEach((pId) => {
         const pNode = graphNodes.find((n) => n.id === pId);
         const pos = pNode
-          ? { x: pNode.layoutHints?.x || 0, y: pNode.layoutHints?.y || 0 }
+          ? {
+              x: (pNode.layoutHints?.x || 0) * LAYOUT_SCALE_X,
+              y: (pNode.layoutHints?.y || 0) * LAYOUT_SCALE_Y,
+            }
           : undefined;
         if (pos) {
           const isCouple = pNode?.type === 'COUPLE_CONTAINER';
-          const nWidth = isCouple ? NODE_WIDTH * 2 + 80 : NODE_WIDTH;
+          const nWidth = isCouple ? COUPLE_CONTAINER_WIDTH : MEMBER_CARD_WIDTH;
           sumX += pos.x + nWidth / 2;
           maxY = Math.max(maxY, pos.y);
         }
       });
       const junctionX = sumX / parents.length;
-      const junctionY = maxY + NODE_HEIGHT + GAP / 2;
+      const junctionY = maxY + NODE_HEIGHT + 46;
       const junctionId = `junction-${pKey}`;
 
       rfNodes.push({
         id: junctionId,
         type: 'familyJunction',
-        position: { x: junctionX - 6, y: junctionY - 6 },
-        data: {},
+        position: {
+          x: junctionX - JUNCTION_SIZE / 2,
+          y: junctionY - JUNCTION_SIZE / 2,
+        },
+        data: {
+          parentIds: parents,
+          childIds: children,
+        },
         draggable: false,
         selectable: false,
         zIndex: 2,
@@ -176,7 +199,7 @@ export function useFamilyTreeRenderer(
           sourceHandle: 'parent-source',
           targetHandle: 'junction-target',
           animated: false,
-          zIndex: 1,
+          zIndex: 0,
           data: { type: 'PARENT' },
           style: { stroke: 'var(--color-tree-connector)', strokeWidth: 2 },
         });
@@ -192,14 +215,14 @@ export function useFamilyTreeRenderer(
           sourceHandle: 'junction-source',
           targetHandle: 'child-target',
           animated: false,
-          zIndex: 1,
+          zIndex: 0,
           data: { type: 'PARENT' },
           style: { stroke: 'var(--color-tree-connector)', strokeWidth: 2 },
         });
       });
     });
 
-    return { nodes: rfNodes, edges: rfEdges };
+    return { nodes: repositionJunctionNodes(rfNodes), edges: rfEdges };
   }, [familyGraph, generations, readOnly]);
 
   return { nodes, edges };

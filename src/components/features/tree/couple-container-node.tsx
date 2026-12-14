@@ -47,7 +47,7 @@ function CoupleContainerNodeComponent({ data }: CoupleContainerNodeProps) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="relative flex items-center gap-6"
+      className="relative flex items-center gap-7"
     >
       <Handle
         type="target"
@@ -57,7 +57,7 @@ function CoupleContainerNodeComponent({ data }: CoupleContainerNodeProps) {
       />
 
       {members.map((member, index) => (
-        <div key={member.id} className="relative w-[190px] h-[250px]">
+        <div key={member.id} className="relative w-[212px] h-[280px]">
           <TreeMemberCard
             member={member}
             generationName={index === 0 ? generationName : undefined}
@@ -67,20 +67,20 @@ function CoupleContainerNodeComponent({ data }: CoupleContainerNodeProps) {
           {/* Gold Flow Card Perimeter Animation for each partner */}
           <svg
             className="absolute inset-0 pointer-events-none z-30"
-            viewBox="0 0 190 250"
+            viewBox="0 0 212 280"
           >
             <rect
               id={`glow-rect-${member.id}`}
               x="1"
               y="1"
-              width="188"
-              height="248"
+              width="210"
+              height="278"
               rx="6"
               fill="none"
               stroke="var(--color-tree-gold, #b57d2c)"
               strokeWidth="2"
               className="gold-flow-card-perimeter opacity-0 transition-opacity"
-              style={{ strokeDasharray: '864', strokeDashoffset: '864' }}
+              style={{ strokeDasharray: '976', strokeDashoffset: '976' }}
             />
           </svg>
         </div>
@@ -88,16 +88,23 @@ function CoupleContainerNodeComponent({ data }: CoupleContainerNodeProps) {
 
       {/* Hand-drawn horizontal graphite spouse stroke aligned to portrait mid-height */}
       <svg
-        viewBox="0 0 34 10"
+        viewBox="0 0 42 12"
         fill="none"
         aria-hidden="true"
-        className="absolute top-[79px] left-[185px] w-[34px] h-[10px] pointer-events-none z-0 text-[var(--color-tree-spouse)]"
+        className="absolute top-[94px] left-[205px] w-[42px] h-[12px] pointer-events-none z-0 text-[var(--color-tree-spouse)]"
       >
         <path
-          d="M 0 5.4 C 10 4.0, 22 6.2, 34 4.8"
+          d="M 0 6.4 C 12 4.6, 28 7.4, 42 5.4"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="1.95"
           strokeLinecap="round"
+        />
+        <path
+          d="M 1 7.3 C 14 5.8, 28 8.2, 41 6.2"
+          stroke="currentColor"
+          strokeWidth="0.85"
+          strokeLinecap="round"
+          opacity="0.34"
         />
       </svg>
 
@@ -108,8 +115,8 @@ function CoupleContainerNodeComponent({ data }: CoupleContainerNodeProps) {
         aria-label={`Marriage connection between ${members[0].firstName} and ${members[1].firstName}`}
         title={`${members[0].firstName} & ${members[1].firstName}`}
         className={cn(
-          'absolute left-1/2 top-[84px] -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-10 h-7 rounded-full cursor-pointer transition-all',
-          'bg-background/90 backdrop-blur-[2px] border border-transparent',
+          'absolute left-1/2 top-[100px] -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center w-11 h-7 rounded-full cursor-pointer transition-all',
+          'bg-background/92 backdrop-blur-[2px] border border-transparent',
           'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
           isSelected
             ? 'text-[var(--color-tree-spouse-active)] scale-110 border-[var(--color-tree-spouse)]/40 shadow-xs'

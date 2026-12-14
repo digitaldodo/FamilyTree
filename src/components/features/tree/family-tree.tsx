@@ -3,10 +3,12 @@
 import * as React from 'react';
 import {
   ReactFlow,
+  applyNodeChanges,
   useNodesState,
   useEdgesState,
   ReactFlowProvider,
   useReactFlow,
+  type NodeChange,
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 
@@ -32,6 +34,10 @@ import { TreeVersionsDropdown } from './tree-versions-dropdown';
 import { fetchJson } from '@/lib/fetcher';
 import { useUserTrees } from '@/hooks/use-user-trees';
 import { GlobalGlowController } from './global-glow-controller';
+import {
+  TreeRoutingProvider,
+  repositionJunctionNodes,
+} from './tree-routing-context';
 
 const nodeTypes = {
   member: MemberNode,
@@ -77,8 +83,33 @@ function FamilyTreeCanvas() {
     generations
   );
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(rendererNodes);
+  const [nodes, setNodes] = useNodesState(rendererNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(rendererEdges);
+
+  const handleNodesChange = React.useCallback(
+    (changes: NodeChange[]) => {
+      const hasPositionUpdate = changes.some((c) => c.type === 'position');
+      setNodes((currentNodes) => {
+        const updated = applyNodeChanges(changes, currentNodes);
+        return hasPositionUpdate ? repositionJunctionNodes(updated) : updated;
+      });
+    },
+    [setNodes]
+  );
+
+  const handleNodeDragStart = React.useCallback(() => {
+    document.body.dataset.treeDragging = 'true';
+  }, []);
+
+  const handleNodeDragStop = React.useCallback(() => {
+    delete document.body.dataset.treeDragging;
+  }, []);
+
+  React.useEffect(() => {
+    return () => {
+      delete document.body.dataset.treeDragging;
+    };
+  }, []);
 
   React.useEffect(() => {
     setNodes(rendererNodes);
@@ -254,26 +285,31 @@ function FamilyTreeCanvas() {
       )}
 
       <div className="flex-1 relative w-full h-full">
-        <ReactFlow
-          nodes={nodes}
-          edges={edges}
-          onNodesChange={onNodesChange}
-          onEdgesChange={onEdgesChange}
-          nodeTypes={nodeTypes}
-          edgeTypes={edgeTypes}
-          fitView
-          fitViewOptions={{
-            padding: 0.16,
-            maxZoom: 1,
-            minZoom: 0.2,
-            nodes: nodes.filter((node) => node.type !== 'generationLane'),
-          }}
-          minZoom={0.05}
-          maxZoom={1.5}
-          defaultEdgeOptions={{ zIndex: 0 }}
-          proOptions={{ hideAttribution: true }}
-          onlyRenderVisibleElements={true}
-        >
+        <TreeRoutingProvider nodes={nodes} edges={edges}>
+          <ReactFlow
+            nodes={nodes}
+            edges={edges}
+            onNodesChange={handleNodesChange}
+            onEdgesChange={onEdgesChange}
+            onNodeDragStart={handleNodeDragStart}
+            onNodeDragStop={handleNodeDragStop}
+            nodeTypes={nodeTypes}
+            edgeTypes={edgeTypes}
+            fitView
+            fitViewOptions={{
+              padding: 0.16,
+              maxZoom: 1,
+              minZoom: 0.2,
+              nodes: nodes.filter((node) => node.type !== 'generationLane'),
+            }}
+            minZoom={0.05}
+            maxZoom={1.5}
+            defaultEdgeOptions={{ zIndex: 0 }}
+            elevateEdgesOnSelect={false}
+            elevateNodesOnSelect={false}
+            proOptions={{ hideAttribution: true }}
+            onlyRenderVisibleElements={true}
+          >
           <GlobalGlowController />
           <TreeBackground treeName={activeTreeName} />
           {!isTreeEmpty && <TreeZoomDock />}
@@ -347,7 +383,8 @@ function FamilyTreeCanvas() {
               </motion.div>
             )}
           </AnimatePresence>
-        </ReactFlow>
+          </ReactFlow>
+        </TreeRoutingProvider>
       </div>
     </div>
   );

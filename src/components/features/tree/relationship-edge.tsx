@@ -6,6 +6,7 @@ import {
   buildHandDrawnParentPath,
   buildHandDrawnSpousePath,
 } from './hand-drawn-paths';
+import { useRoutedEdge } from './tree-routing-context';
 
 export function RelationshipEdge({
   id,
@@ -19,10 +20,12 @@ export function RelationshipEdge({
   selected,
 }: EdgeProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const routed = useRoutedEdge(id);
   const isSpouse = data?.type === 'SPOUSE';
   const isActive = selected || isHovered;
 
-  const edgePath = useMemo(() => {
+  const fallbackPath = useMemo(() => {
+    if (routed?.path) return routed.path;
     if (isSpouse) {
       return buildHandDrawnSpousePath({
         sourceX,
@@ -39,7 +42,9 @@ export function RelationshipEdge({
       targetY,
       seed: id,
     });
-  }, [id, isSpouse, sourceX, sourceY, targetX, targetY]);
+  }, [routed?.path, id, isSpouse, sourceX, sourceY, targetX, targetY]);
+
+  const edgePath = routed?.path ?? fallbackPath;
 
   const baseStroke = isSpouse
     ? 'var(--color-tree-spouse)'
@@ -48,10 +53,10 @@ export function RelationshipEdge({
     ? 'var(--color-tree-spouse-active)'
     : 'var(--color-tree-connector-active)';
   const strokeColor = isActive ? activeStroke : style.stroke || baseStroke;
-  const strokeWidth = isSpouse ? (isActive ? 2.8 : 2.1) : isActive ? 2.8 : 2.1;
+  const strokeWidth = isSpouse ? (isActive ? 3.0 : 2.35) : isActive ? 3.0 : 2.35;
 
-  const midX = (sourceX + targetX) / 2;
-  const midY = (sourceY + targetY) / 2;
+  const midX = routed?.midPoint.x ?? (sourceX + targetX) / 2;
+  const midY = routed?.midPoint.y ?? (sourceY + targetY) / 2;
 
   return (
     <g

@@ -5,11 +5,17 @@ import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
   ReactFlow,
+  applyNodeChanges,
   useNodesState,
   useEdgesState,
   ReactFlowProvider,
   useReactFlow,
+  type NodeChange,
 } from '@xyflow/react';
+import {
+  TreeRoutingProvider,
+  repositionJunctionNodes,
+} from '@/components/features/tree/tree-routing-context';
 import '@xyflow/react/dist/style.css';
 import { MemberNode } from '@/components/features/tree/member-node';
 import { RelationshipEdgeMemo } from '@/components/features/tree/relationship-edge';
@@ -358,9 +364,20 @@ function PublicTreeCanvas({ treeData }: { treeData: any }) {
     true
   );
 
-  const [nodes, setNodes, onNodesChange] = useNodesState(rendererNodes);
+  const [nodes, setNodes] = useNodesState(rendererNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(rendererEdges);
   const [selectedMember, setSelectedMember] = React.useState<any>(null);
+
+  const handleNodesChange = React.useCallback(
+    (changes: NodeChange[]) => {
+      const hasPositionUpdate = changes.some((c) => c.type === 'position');
+      setNodes((currentNodes) => {
+        const updated = applyNodeChanges(changes, currentNodes);
+        return hasPositionUpdate ? repositionJunctionNodes(updated) : updated;
+      });
+    },
+    [setNodes]
+  );
 
   React.useEffect(() => {
     setNodes(rendererNodes);
@@ -377,31 +394,35 @@ function PublicTreeCanvas({ treeData }: { treeData: any }) {
 
   return (
     <>
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onNodeClick={handleNodeClick}
-        nodeTypes={nodeTypes}
-        edgeTypes={edgeTypes}
-        fitView
-        fitViewOptions={{
-          padding: 0.16,
-          maxZoom: 1,
-          nodes: nodes.filter((node) => node.type !== 'generationLane'),
-        }}
-        minZoom={0.1}
-        maxZoom={2}
-        defaultEdgeOptions={{ zIndex: 0 }}
-        proOptions={{ hideAttribution: true }}
-        nodesDraggable={false}
-        nodesConnectable={false}
-        elementsSelectable={false}
-      >
-        <TreeBackground treeName={treeData.name} />
-        <PublicTreeToolbar treeName={treeData.name || 'family-tree'} />
-      </ReactFlow>
+      <TreeRoutingProvider nodes={nodes} edges={edges}>
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={handleNodesChange}
+          onEdgesChange={onEdgesChange}
+          onNodeClick={handleNodeClick}
+          nodeTypes={nodeTypes}
+          edgeTypes={edgeTypes}
+          fitView
+          fitViewOptions={{
+            padding: 0.16,
+            maxZoom: 1,
+            nodes: nodes.filter((node) => node.type !== 'generationLane'),
+          }}
+          minZoom={0.1}
+          maxZoom={2}
+          defaultEdgeOptions={{ zIndex: 0 }}
+          elevateEdgesOnSelect={false}
+          elevateNodesOnSelect={false}
+          proOptions={{ hideAttribution: true }}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={false}
+        >
+          <TreeBackground treeName={treeData.name} />
+          <PublicTreeToolbar treeName={treeData.name || 'family-tree'} />
+        </ReactFlow>
+      </TreeRoutingProvider>
 
       <PublicMemberModal
         member={selectedMember}

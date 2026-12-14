@@ -7,35 +7,52 @@ interface TreeBackgroundProps {
 }
 
 export function TreeBackground({ treeName }: TreeBackgroundProps) {
-  const headingText = treeName?.trim() || 'Our Family Tree';
+  const rawHeading = treeName?.trim() || '';
+  const headingLines =
+    rawHeading && rawHeading.toLowerCase() !== 'family tree'
+      ? [rawHeading.toUpperCase(), 'FAMILY TREE']
+      : ['OUR', 'FAMILY', 'TREE'];
 
   return (
     <>
       {/* Subtle handwritten block-letter archive heading (desktop/tablet) */}
       <div
-        className="tree-watermark hidden md:flex flex-col items-start absolute top-28 left-7 z-0 pointer-events-none select-none max-w-[240px] print:hidden"
+        className="tree-watermark hidden md:flex flex-col items-start absolute top-24 left-6 z-0 pointer-events-none select-none max-w-[180px] print:hidden -rotate-[4deg]"
         aria-hidden="true"
       >
-        <span className="font-hand text-xl lg:text-2xl uppercase tracking-[0.09em] leading-[1.12] text-foreground/65 -rotate-[1.5deg]">
-          {headingText}
-        </span>
+        <div className="flex flex-col items-start font-hand uppercase tracking-[0.06em] leading-[1.06] text-foreground/72">
+          {headingLines.map((line, i) => (
+            <span
+              key={line + i}
+              className={
+                i === 0
+                  ? 'text-base lg:text-lg ml-1'
+                  : i === 1
+                    ? 'text-lg lg:text-xl'
+                    : 'text-lg lg:text-xl ml-2'
+              }
+            >
+              {line}
+            </span>
+          ))}
+        </div>
         <svg
-          viewBox="0 0 180 10"
+          viewBox="0 0 180 12"
           fill="none"
-          className="w-36 h-2.5 mt-1 text-[var(--color-sketch-stroke)] opacity-45 -rotate-[1.5deg]"
+          className="w-36 h-3 mt-1 text-[var(--color-sketch-stroke)] opacity-55"
         >
           <path
-            d="M 2 4.5 C 52 2.2, 118 5.8, 176 3.0"
+            d="M 3 5.2 C 52 2.4, 118 6.4, 176 3.2"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.6"
             strokeLinecap="round"
           />
           <path
-            d="M 10 7.6 C 62 6.0, 116 8.2, 162 6.4"
+            d="M 14 8.6 C 64 6.6, 118 9.2, 162 6.8"
             stroke="currentColor"
-            strokeWidth="0.9"
+            strokeWidth="1.0"
             strokeLinecap="round"
-            opacity="0.7"
+            opacity="0.72"
           />
         </svg>
       </div>

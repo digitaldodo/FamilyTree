@@ -149,7 +149,7 @@ export function TreeZoomDock() {
   return (
     <div
       data-toolbar
-      className="react-flow__panel archival-pill absolute bottom-4 right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-4 z-20 flex flex-row md:flex-col items-center gap-1 p-1.5 rounded-full md:rounded-2xl print:hidden"
+      className="react-flow__panel archival-pill absolute bottom-20 right-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:right-4 z-20 flex flex-row md:flex-col items-center gap-1 p-1.5 rounded-full md:rounded-2xl print:hidden"
     >
       <Button
         variant="ghost"
