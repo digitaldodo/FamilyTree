@@ -1,12 +1,11 @@
 'use client';
 
-import { memo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
+import { BaseEdge, EdgeProps } from '@xyflow/react';
 import {
-  BaseEdge,
-  EdgeProps,
-  getSmoothStepPath,
-  getBezierPath,
-} from '@xyflow/react';
+  buildHandDrawnParentPath,
+  buildHandDrawnSpousePath,
+} from './hand-drawn-paths';
 
 export function RelationshipEdge({
   id,
@@ -14,8 +13,6 @@ export function RelationshipEdge({
   sourceY,
   targetX,
   targetY,
-  sourcePosition,
-  targetPosition,
   style = {},
   markerEnd,
   data,
@@ -25,25 +22,24 @@ export function RelationshipEdge({
   const isSpouse = data?.type === 'SPOUSE';
   const isActive = selected || isHovered;
 
-  // Use Bezier for spouses (horizontal connection), SmoothStep for parents (vertical)
-  const [edgePath] = isSpouse
-    ? getBezierPath({
+  const edgePath = useMemo(() => {
+    if (isSpouse) {
+      return buildHandDrawnSpousePath({
         sourceX,
         sourceY,
-        sourcePosition,
         targetX,
         targetY,
-        targetPosition,
-      })
-    : getSmoothStepPath({
-        sourceX,
-        sourceY,
-        sourcePosition,
-        targetX,
-        targetY,
-        targetPosition,
-        borderRadius: 20,
+        seed: id,
       });
+    }
+    return buildHandDrawnParentPath({
+      sourceX,
+      sourceY,
+      targetX,
+      targetY,
+      seed: id,
+    });
+  }, [id, isSpouse, sourceX, sourceY, targetX, targetY]);
 
   const baseStroke = isSpouse
     ? 'var(--color-tree-spouse)'
@@ -51,10 +47,11 @@ export function RelationshipEdge({
   const activeStroke = isSpouse
     ? 'var(--color-tree-spouse-active)'
     : 'var(--color-tree-connector-active)';
-  const strokeColor = isActive ? activeStroke : (style.stroke || baseStroke);
-  
-  // Increase stroke width for better visibility at a glance
-  const strokeWidth = isSpouse ? (isActive ? 4 : 3) : (isActive ? 3.5 : 2.5);
+  const strokeColor = isActive ? activeStroke : style.stroke || baseStroke;
+  const strokeWidth = isSpouse ? (isActive ? 2.8 : 2.1) : isActive ? 2.8 : 2.1;
+
+  const midX = (sourceX + targetX) / 2;
+  const midY = (sourceY + targetY) / 2;
 
   return (
     <g
@@ -62,7 +59,7 @@ export function RelationshipEdge({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      {/* Invisible thicker interaction zone for easy hovering and clicking */}
+      {/* Wide transparent hover/tap zone */}
       <path
         d={edgePath}
         fill="none"
@@ -71,12 +68,12 @@ export function RelationshipEdge({
         className="cursor-pointer pointer-events-stroke"
       />
 
-      {/* Subtle outer glow layer when active/selected */}
+      {/* Soft archival ink halo on hover/select */}
       {isActive && (
         <BaseEdge
           path={edgePath}
           style={{
-            strokeWidth: isSpouse ? 7 : 6,
+            strokeWidth: 6.5,
             stroke: 'var(--color-tree-glow)',
             strokeLinecap: 'round',
             transition: 'stroke-width 0.15s ease, stroke 0.15s ease',
@@ -84,7 +81,20 @@ export function RelationshipEdge({
         />
       )}
 
-      {/* Main connector line */}
+      {/* Faint offset graphite pencil whisper pass */}
+      <path
+        d={edgePath}
+        fill="none"
+        stroke={strokeColor}
+        strokeWidth={1}
+        strokeOpacity={0.28}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        transform="translate(0.7, 0.55)"
+        className="pointer-events-none"
+      />
+
+      {/* Primary hand-drawn graphite connector */}
       <BaseEdge
         id={id}
         path={edgePath}
@@ -93,20 +103,52 @@ export function RelationshipEdge({
           ...style,
           stroke: strokeColor,
           strokeWidth,
-          strokeDasharray: isSpouse ? '6, 6' : 'none',
+          strokeDasharray: 'none',
           strokeLinecap: 'round',
           strokeLinejoin: 'round',
           transition: 'stroke 0.15s ease, stroke-width 0.15s ease',
         }}
       />
 
-      {/* Gold Flow Animation Highlight (only for parent-child) */}
+      {/* Interlocking rings rendered inline for standalone SPOUSE edges */}
+      {isSpouse && (
+        <g
+          transform={`translate(${midX - 18}, ${midY - 11})`}
+          className="pointer-events-none"
+        >
+          <rect
+            x="2"
+            y="1"
+            width="32"
+            height="20"
+            rx="10"
+            fill="var(--color-background)"
+            fillOpacity="0.9"
+          />
+          <path
+            d="M 13.5 4.2 C 17.6 4.0, 20.5 6.8, 20.3 11.0 C 20.1 15.2, 16.9 18.0, 13.0 17.8 C 8.9 17.6, 6.0 14.7, 6.2 10.6 C 6.4 6.5, 9.5 4.3, 13.5 4.2 Z"
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M 22.8 4.1 C 27.0 4.3, 29.9 7.2, 29.7 11.3 C 29.5 15.4, 26.2 18.0, 22.4 17.8 C 18.3 17.6, 15.7 14.7, 15.9 10.6 C 16.1 6.6, 18.9 4.0, 22.8 4.1 Z"
+            fill="none"
+            stroke={strokeColor}
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+
+      {/* Gold Flow Animation Highlight (parent-child edges) */}
       {!isSpouse && (
         <path
           id={`glow-path-${id}`}
           d={edgePath}
           fill="none"
-          stroke="var(--color-tree-gold, #d4af37)"
+          stroke="var(--color-tree-gold, #b57d2c)"
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"

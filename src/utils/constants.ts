@@ -1,9 +1,10 @@
 // Application Constants
 
 /** Application metadata */
-export const APP_NAME = 'Family Legacy';
+export const APP_NAME = 'Smriti';
+export const APP_WORDMARK = 'स्मृति';
 export const APP_DESCRIPTION =
-  'Build, visualize, and share your family history';
+  'A living digital family archive to build, preserve, and share your family history';
 export const APP_VERSION = '0.1.0';
 
 /** Route paths */

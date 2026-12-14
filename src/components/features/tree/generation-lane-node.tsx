@@ -5,6 +5,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useAppStore } from '@/store/use-app-store';
 import { toast } from 'sonner';
 import { fetchJson } from '@/lib/fetcher';
+import { HandDrawnUnderline } from './archival-sketch-elements';
 
 interface GenerationLaneNodeProps {
   data: {
@@ -60,22 +61,29 @@ function GenerationLaneNodeComponent({ data }: GenerationLaneNodeProps) {
         backgroundColor: 'transparent',
       }}
     >
-      <div className="absolute top-12 left-16 px-4 py-1.5 rounded-full text-xs border border-border bg-card/80 backdrop-blur-md shadow-sm opacity-80 flex items-center justify-center gap-2 group pointer-events-auto hover:opacity-100 transition-opacity">
-        <span className="font-semibold tracking-wider text-muted-foreground uppercase">
-          {data.label}
-        </span>
-        {data.generationId && data.isEditable && (
-          <button
-            type="button"
-            onClick={handleEdit}
-            disabled={isUpdating}
-            className="nodrag nowheel p-1 rounded-md hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors"
-            title="Rename Generation"
-            aria-label={`Rename ${data.label}`}
-          >
-            {isUpdating ? <Loader2 className="w-3 h-3 animate-spin" /> : <Edit2 className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />}
-          </button>
-        )}
+      <div className="archival-pill absolute top-12 left-16 px-3.5 py-1 rounded-full opacity-90 flex flex-col items-start group pointer-events-auto hover:opacity-100 transition-opacity">
+        <div className="flex items-center gap-1.5">
+          <span className="font-hand text-[12px] tracking-[0.12em] text-foreground/85 uppercase leading-none">
+            {data.label}
+          </span>
+          {data.generationId && data.isEditable && (
+            <button
+              type="button"
+              onClick={handleEdit}
+              disabled={isUpdating}
+              className="nodrag nowheel p-0.5 rounded-md hover:bg-muted/70 text-muted-foreground hover:text-foreground transition-colors"
+              title="Rename Generation"
+              aria-label={`Rename ${data.label}`}
+            >
+              {isUpdating ? (
+                <Loader2 className="w-3 h-3 animate-spin" />
+              ) : (
+                <Edit2 className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+              )}
+            </button>
+          )}
+        </div>
+        <HandDrawnUnderline className="w-full h-1 mt-0.5 opacity-45" />
       </div>
     </motion.div>
   );

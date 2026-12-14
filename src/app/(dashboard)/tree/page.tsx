@@ -46,7 +46,7 @@ export default function TreePage() {
   return (
     <div className="absolute inset-0 w-full h-full bg-background">
       {selectedTreeVersionId && (
-        <div className="absolute bottom-6 right-6 z-50 bg-accent/10 text-accent px-4 py-2 rounded-xl border border-accent/20 text-sm font-medium shadow-lg backdrop-blur-md">
+        <div className="archival-pill absolute bottom-4 left-4 z-50 px-3.5 py-1.5 rounded-full text-xs font-medium text-foreground">
           Viewing Historical Version (Read-only)
         </div>
       )}

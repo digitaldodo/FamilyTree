@@ -38,7 +38,7 @@ export function TreeVersionsDropdown() {
     <div className="w-full md:w-64">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button className="flex items-center justify-between w-full bg-card px-3 py-2 rounded-md border border-border shadow-sm text-sm hover:bg-muted transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <button className="archival-pill flex items-center justify-between w-full px-3 py-1.5 rounded-xl text-sm hover:bg-accent/70 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
             <div className="flex items-center gap-2">
               <History className="w-4 h-4 text-muted-foreground" />
               <div className="flex flex-col items-start gap-0.5 text-left">

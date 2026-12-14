@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ChevronDown, TreePine, Plus, Crown, Edit3, Eye, Check } from 'lucide-react';
+import { ChevronDown, Library, Plus, Crown, Edit3, Eye, Check } from 'lucide-react';
 import { useAppStore } from '@/store/use-app-store';
 import { cn } from '@/lib/utils';
 import { useUserTrees } from '@/hooks/use-user-trees';
@@ -10,6 +10,7 @@ import type { TreeSummary } from '@/types/tree';
 interface TreeSelectorProps {
   onCreateTree?: () => void;
   collapsed?: boolean;
+  variant?: 'default' | 'spine';
 }
 
 const roleConfig: Record<
@@ -38,7 +39,12 @@ const roleConfig: Record<
   },
 };
 
-export function TreeSelector({ onCreateTree, collapsed = false }: TreeSelectorProps) {
+export function TreeSelector({
+  onCreateTree,
+  collapsed = false,
+  variant = 'default',
+}: TreeSelectorProps) {
+  const isSpine = variant === 'spine';
   const [isOpen, setIsOpen] = React.useState(false);
   const ref = React.useRef<HTMLDivElement>(null);
   const { activeTreeId, setActiveTreeId } = useAppStore();
@@ -66,11 +72,16 @@ export function TreeSelector({ onCreateTree, collapsed = false }: TreeSelectorPr
       <div ref={ref} className="relative flex justify-center py-2">
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="h-8 w-8 rounded-md flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer"
+          className={cn(
+            'h-8 w-8 rounded-md flex items-center justify-center transition-colors cursor-pointer',
+            isSpine
+              ? 'text-[var(--color-nav-muted)] hover:text-[var(--color-nav-foreground)] hover:bg-[var(--color-nav-surface)]'
+              : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+          )}
           title={activeTree ? activeTree.name : 'Select a tree'}
           aria-label="Switch family tree"
         >
-          <TreePine className="h-4 w-4" />
+          <Library className="h-4 w-4" />
         </button>
 
         {isOpen && (
@@ -121,27 +132,48 @@ export function TreeSelector({ onCreateTree, collapsed = false }: TreeSelectorPr
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          'w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md hover:bg-muted/70 transition-colors text-left cursor-pointer group',
-          isOpen && 'bg-muted'
+          'w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md transition-colors text-left cursor-pointer group',
+          isSpine
+            ? 'hover:bg-[var(--color-nav-surface)]'
+            : 'hover:bg-muted/70',
+          isOpen && (isSpine ? 'bg-[var(--color-nav-surface)]' : 'bg-muted')
         )}
         aria-label="Switch family tree"
       >
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-6 h-6 rounded-md bg-muted border border-border/80 flex items-center justify-center shrink-0">
-            <TreePine className="h-3.5 w-3.5 text-foreground" />
+          <div
+            className={cn(
+              'w-6 h-6 rounded-md border flex items-center justify-center shrink-0',
+              isSpine
+                ? 'bg-[var(--color-nav-surface)] border-[var(--color-nav-border)] text-[var(--color-nav-foreground)]'
+                : 'bg-muted border-border/80 text-foreground'
+            )}
+          >
+            <Library className="h-3.5 w-3.5" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-foreground truncate tracking-tight">
-              {activeTree ? activeTree.name : 'Family Legacy'}
+            <p
+              className={cn(
+                'text-xs font-semibold truncate tracking-tight',
+                isSpine ? 'text-[var(--color-nav-foreground)]' : 'text-foreground'
+              )}
+            >
+              {activeTree ? activeTree.name : 'Smriti Archive'}
             </p>
-            <p className="text-[10px] text-muted-foreground truncate">
+            <p
+              className={cn(
+                'text-[10px] truncate',
+                isSpine ? 'text-[var(--color-nav-muted)]' : 'text-muted-foreground'
+              )}
+            >
               {activeTree ? `${activeTree._count.members} members` : 'Select tree'}
             </p>
           </div>
         </div>
         <ChevronDown
           className={cn(
-            'h-3.5 w-3.5 text-muted-foreground shrink-0 transition-transform duration-150',
+            'h-3.5 w-3.5 shrink-0 transition-transform duration-150',
+            isSpine ? 'text-[var(--color-nav-muted)]' : 'text-muted-foreground',
             isOpen && 'rotate-180'
           )}
         />

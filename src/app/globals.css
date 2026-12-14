@@ -3,7 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, Cambria, "Times New Roman", serif;
+  --font-devanagari: var(--font-devanagari), var(--font-inter), sans-serif;
+  --font-hand: var(--font-hand), var(--font-lora), Georgia, sans-serif;
   --color-primary: var(--color-primary);
   --color-primary-foreground: var(--color-primary-foreground);
   --color-background: var(--color-background);
@@ -23,24 +26,37 @@
   --color-border: var(--color-border);
   --color-input: var(--color-input);
   --color-ring: var(--color-ring);
+  --color-nav-bg: var(--color-nav-bg);
+  --color-nav-surface: var(--color-nav-surface);
+  --color-nav-foreground: var(--color-nav-foreground);
+  --color-nav-muted: var(--color-nav-muted);
+  --color-nav-border: var(--color-nav-border);
+  --color-nav-active: var(--color-nav-active);
+  --color-nav-active-foreground: var(--color-nav-active-foreground);
   --color-tree-connector: var(--color-tree-connector);
   --color-tree-connector-active: var(--color-tree-connector-active);
   --color-tree-spouse: var(--color-tree-spouse);
   --color-tree-spouse-active: var(--color-tree-spouse-active);
   --color-tree-junction: var(--color-tree-junction);
   --color-tree-glow: var(--color-tree-glow);
+  --color-tree-gold: var(--color-tree-gold);
+  --color-sketch-stroke: var(--color-sketch-stroke);
+  --color-sketch-hatch: var(--color-sketch-hatch);
   
   /* Brand Design System Tokens */
-  --color-brand-primary: #123D2D;
-  --color-brand-deep: #09291F;
+  --color-brand-primary: #3B2618;
+  --color-brand-deep: #24170E;
+  --color-brand-forest: #123D2D;
   --color-brand-botanical: #285B40;
-  --color-brand-sage: #78936B;
-  --color-brand-gold: #D9A441;
-  --color-brand-gold-light: #F3D17A;
-  --color-brand-bronze: #936126;
-  --color-brand-brown: #4A2C1C;
-  --color-brand-ivory: #F7F2E7;
-  --color-brand-muted: #BDB7A9;
+  --color-brand-sage: #6F7B63;
+  --color-brand-gold: #B57D2C;
+  --color-brand-gold-light: #E8C982;
+  --color-brand-bronze: #8C5E2A;
+  --color-brand-brown: #3B2618;
+  --color-brand-ivory: #FAF3E3;
+  --color-brand-parchment: #EFE2C8;
+  --color-brand-ink: #241A13;
+  --color-brand-muted: #BFA988;
 
   --radius-xl: 0.75rem;
   --radius-lg: var(--radius);
@@ -49,97 +65,127 @@
 }
 
 :root {
-  /* Premium warm heritage archive light theme */
-  --color-background: #F5EFE0;
-  --color-foreground: #1C2E26;
+  /* Smriti archival aged-parchment light theme (primary visual direction) */
+  --color-background: #EFE2C8;
+  --color-foreground: #241A13;
   
-  --color-card: #FDFAF4;
-  --color-card-foreground: #1C2E26;
+  --color-card: #FAF3E3;
+  --color-card-foreground: #241A13;
   
-  --color-popover: #FFFFFF;
-  --color-popover-foreground: #1C2E26;
+  --color-popover: #FDF8EC;
+  --color-popover-foreground: #241A13;
   
-  --color-primary: #123D2D;
-  --color-primary-foreground: #F5EFE0;
+  --color-primary: #3B2618;
+  --color-primary-foreground: #FAF3E3;
   
-  --color-secondary: #EDE7D6;
-  --color-secondary-foreground: #1C2E26;
+  --color-secondary: #E6D5B6;
+  --color-secondary-foreground: #241A13;
   
-  --color-muted: #E8E1CE;
-  --color-muted-foreground: #6B7A65;
+  --color-muted: #E8D9BC;
+  --color-muted-foreground: #5E4D3C;
   
-  --color-accent: #C8922A;
-  --color-accent-foreground: #FFFFFF;
+  --color-accent: #DFCCA6;
+  --color-accent-foreground: #241A13;
   
-  --color-destructive: #dc2626;
-  --color-destructive-foreground: #ffffff;
+  --color-destructive: #A63429;
+  --color-destructive-foreground: #FAF3E3;
   
-  --color-border: #CFC8B4;
-  --color-input: #EDE7D6;
-  --color-ring: #123D2D;
+  --color-border: #C5B08E;
+  --color-input: #B59C78;
+  --color-ring: #3B2618;
 
-  /* Tree Relationship Connectors (Light Mode) */
-  --color-tree-connector: #1a4a35;
-  --color-tree-connector-active: #123D2D;
-  --color-tree-spouse: #B07D20;
-  --color-tree-spouse-active: #936126;
-  --color-tree-junction: #1a4a35;
-  --color-tree-glow: rgba(26, 74, 53, 0.15);
+  /* Restrained dark-brown archival navigation spine */
+  --color-nav-bg: #2E1E14;
+  --color-nav-surface: #3D291C;
+  --color-nav-foreground: #F5E9D3;
+  --color-nav-muted: #CBB89D;
+  --color-nav-border: #4B3323;
+  --color-nav-active: #EFE2C8;
+  --color-nav-active-foreground: #241A13;
+
+  /* Tree Graphite & Archival Connectors (Light Mode) */
+  --color-tree-connector: #4A3B30;
+  --color-tree-connector-active: #241A13;
+  --color-tree-spouse: #6E5438;
+  --color-tree-spouse-active: #8C5E2A;
+  --color-tree-junction: #4A3B30;
+  --color-tree-glow: rgba(140, 94, 42, 0.24);
+  --color-tree-gold: #B57D2C;
+  --color-sketch-stroke: #3D3026;
+  --color-sketch-hatch: rgba(61, 48, 38, 0.2);
+  --color-paper-stain: rgba(154, 111, 58, 0.11);
+  --color-paper-crease: rgba(94, 68, 40, 0.08);
+  --paper-grain-opacity: 0.045;
   --radius: 0.5rem;
 }
 
 .dark {
-  /* Deep forest / Charcoal dark theme */
-  --color-background: #0D110C;
-  --color-foreground: #F7F2E7;
+  /* Warm lamp-lit archival study dark theme */
+  --color-background: #14100C;
+  --color-foreground: #F3E8D2;
   
-  --color-card: #161A15;
-  --color-card-foreground: #F7F2E7;
+  --color-card: #1E1813;
+  --color-card-foreground: #F3E8D2;
   
-  --color-popover: #1C2219;
-  --color-popover-foreground: #F7F2E7;
+  --color-popover: #241D17;
+  --color-popover-foreground: #F3E8D2;
   
-  --color-primary: #285B40;
-  --color-primary-foreground: #F7F2E7;
+  --color-primary: #2D5A40;
+  --color-primary-foreground: #F3E8D2;
   
-  --color-secondary: #1C2219;
-  --color-secondary-foreground: #F7F2E7;
+  --color-secondary: #261F19;
+  --color-secondary-foreground: #F3E8D2;
   
-  --color-muted: #1C2219;
-  --color-muted-foreground: #A8B49E;
+  --color-muted: #241D17;
+  --color-muted-foreground: #B8A992;
   
-  --color-accent: #D9A441;
-  --color-accent-foreground: #10130F;
+  --color-accent: #352A20;
+  --color-accent-foreground: #F3E8D2;
   
-  --color-destructive: #ef4444;
-  --color-destructive-foreground: #ffffff;
+  --color-destructive: #C84B3E;
+  --color-destructive-foreground: #FAF3E3;
   
-  --color-border: #2C3A2B;
-  --color-input: #30392F;
-  --color-ring: #78936B;
+  --color-border: #3A2F26;
+  --color-input: #483A2E;
+  --color-ring: #D9A441;
 
-  /* Tree Relationship Connectors (Dark Mode) */
-  --color-tree-connector: #78936b;
-  --color-tree-connector-active: #95b386;
+  /* Restrained dark-brown archival navigation spine (Dark Mode) */
+  --color-nav-bg: #1A130E;
+  --color-nav-surface: #281E17;
+  --color-nav-foreground: #F3E8D2;
+  --color-nav-muted: #B8A992;
+  --color-nav-border: #32251C;
+  --color-nav-active: #F3E8D2;
+  --color-nav-active-foreground: #1A130E;
+
+  /* Tree Graphite & Brass Connectors (Dark Mode) */
+  --color-tree-connector: #CBBCA2;
+  --color-tree-connector-active: #F3E8D2;
   --color-tree-spouse: #D9A441;
   --color-tree-spouse-active: #F3D17A;
-  --color-tree-junction: #78936b;
-  --color-tree-glow: rgba(120, 147, 107, 0.2);
+  --color-tree-junction: #CBBCA2;
+  --color-tree-glow: rgba(217, 164, 65, 0.24);
+  --color-tree-gold: #D9A441;
+  --color-sketch-stroke: #CBBCA2;
+  --color-sketch-hatch: rgba(203, 188, 162, 0.2);
+  --color-paper-stain: rgba(217, 164, 65, 0.05);
+  --color-paper-crease: rgba(243, 232, 210, 0.04);
+  --paper-grain-opacity: 0.035;
 }
 
-/* Elevation shadows — theme-aware */
+/* Elevation shadows — archival depth */
 :root {
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
-  --shadow-elevated: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.06);
-  --shadow-modal: 0 20px 60px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
-  --shadow-tree-card: 0 2px 8px rgba(18, 61, 45, 0.08), 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-card: 0 1px 2px rgba(36, 26, 19, 0.07), 0 6px 16px rgba(59, 38, 24, 0.06);
+  --shadow-elevated: 0 6px 20px rgba(36, 26, 19, 0.11), 0 2px 6px rgba(36, 26, 19, 0.06);
+  --shadow-modal: 0 20px 60px rgba(24, 16, 10, 0.2), 0 4px 16px rgba(24, 16, 10, 0.1);
+  --shadow-tree-card: 0 4px 14px rgba(59, 38, 24, 0.1), 0 1px 3px rgba(36, 26, 19, 0.06);
 }
 
 .dark {
-  --shadow-card: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
-  --shadow-elevated: 0 4px 16px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3);
-  --shadow-modal: 0 20px 60px rgba(0,0,0,0.5), 0 4px 16px rgba(0,0,0,0.4);
-  --shadow-tree-card: 0 2px 8px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 6px 22px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-tree-card: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 @layer base {
@@ -150,7 +196,7 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased selection:bg-brand-primary/20 selection:text-brand-primary;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-foreground;
   }
   h1 {
     @apply text-2xl font-semibold tracking-tight text-foreground;
@@ -169,7 +215,7 @@
   }
 }
 
-/* Base Utilities */
+/* Base & Archival Surface Utilities */
 @layer utilities {
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom);
@@ -190,6 +236,60 @@
   .focus-ring {
     @apply focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-1 ring-offset-background;
   }
+
+  .font-devanagari {
+    font-family: var(--font-devanagari), var(--font-inter), sans-serif;
+  }
+
+  .font-hand {
+    font-family: var(--font-hand), var(--font-lora), Georgia, sans-serif;
+  }
+
+  .archival-paper-canvas {
+    position: relative;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(ellipse 68% 55% at 14% 12%, var(--color-paper-stain) 0%, transparent 62%),
+      radial-gradient(ellipse 62% 52% at 86% 84%, var(--color-paper-stain) 0%, transparent 65%),
+      radial-gradient(ellipse 46% 38% at 78% 18%, var(--color-paper-stain) 0%, transparent 70%),
+      radial-gradient(ellipse 115% 100% at 50% 48%, transparent 58%, var(--color-paper-crease) 100%);
+  }
+
+  .archival-paper-canvas::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: var(--paper-grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 180px 180px;
+  }
+
+  .archival-card {
+    background-color: var(--color-card);
+    color: var(--color-card-foreground);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    background-image: radial-gradient(circle at 85% 15%, var(--color-paper-stain) 0%, transparent 55%);
+  }
+
+  .archival-pill {
+    background-color: color-mix(in srgb, var(--color-card) 92%, transparent);
+    color: var(--color-foreground);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(6px);
+  }
+
+  .archival-spine {
+    background-color: var(--color-nav-bg);
+    color: var(--color-nav-foreground);
+    border-color: var(--color-nav-border);
+    background-image:
+      linear-gradient(90deg, rgba(255, 240, 214, 0.04) 0%, transparent 18%, transparent 88%, rgba(0, 0, 0, 0.22) 100%);
+  }
 }
 
 /* Custom Scrollbar */
@@ -201,7 +301,7 @@
   @apply bg-transparent;
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-brand-sage/40 rounded-full hover:bg-brand-sage/60 transition-colors;
+  @apply bg-border/80 rounded-full hover:bg-muted-foreground/60 transition-colors;
 }
 
 /* React Flow Overrides */
@@ -223,32 +323,32 @@
   @apply bg-transparent;
 }
 .modal-scroll::-webkit-scrollbar-thumb {
-  @apply bg-brand-sage/30 rounded-full;
+  @apply bg-border/60 rounded-full;
 }
 
 @media print {
   /* Enforce Light Theme CSS variables during print, ignoring .dark */
   :root, .dark {
-    --color-background: #F5EFE0;
-    --color-foreground: #1C2E26;
-    --color-card: #FDFAF4;
-    --color-card-foreground: #1C2E26;
-    --color-popover: #FFFFFF;
-    --color-popover-foreground: #1C2E26;
-    --color-primary: #123D2D;
-    --color-primary-foreground: #F5EFE0;
-    --color-secondary: #EDE7D6;
-    --color-secondary-foreground: #1C2E26;
-    --color-muted: #E8E1CE;
-    --color-muted-foreground: #6B7A65;
-    --color-accent: #C8922A;
-    --color-border: #C8C2B5;
-    --color-tree-connector: #4A6B52;
-    --color-tree-connector-active: #2C4A33;
-    --color-tree-spouse: #9F7336;
-    --color-tree-spouse-active: #C8922A;
-    --color-tree-junction: #2C4A33;
-    --color-tree-glow: rgba(74, 107, 82, 0.1);
+    --color-background: #EFE2C8;
+    --color-foreground: #241A13;
+    --color-card: #FAF3E3;
+    --color-card-foreground: #241A13;
+    --color-popover: #FDF8EC;
+    --color-popover-foreground: #241A13;
+    --color-primary: #3B2618;
+    --color-primary-foreground: #FAF3E3;
+    --color-secondary: #E6D5B6;
+    --color-secondary-foreground: #241A13;
+    --color-muted: #E8D9BC;
+    --color-muted-foreground: #5E4D3C;
+    --color-accent: #DFCCA6;
+    --color-border: #C5B08E;
+    --color-tree-connector: #4A3B30;
+    --color-tree-connector-active: #241A13;
+    --color-tree-spouse: #6E5438;
+    --color-tree-spouse-active: #8C5E2A;
+    --color-tree-junction: #4A3B30;
+    --color-tree-glow: rgba(140, 94, 42, 0.15);
   }
 
   /* Hide all application chrome and interactions */
@@ -304,46 +404,47 @@
  * regardless of the current dark/light theme.
  */
 .pdf-export-mode {
-  /* Override every CSS custom property to the light palette */
-  --color-background: #F7F2E7 !important;
-  --color-foreground: #1C2E26 !important;
-  --color-card: #FDFAF4 !important;
-  --color-card-foreground: #1C2E26 !important;
-  --color-popover: #FFFFFF !important;
-  --color-popover-foreground: #1C2E26 !important;
-  --color-primary: #123D2D !important;
-  --color-primary-foreground: #F5EFE0 !important;
-  --color-secondary: #EDE7D6 !important;
-  --color-secondary-foreground: #1C2E26 !important;
-  --color-muted: #E8E1CE !important;
-  --color-muted-foreground: #6B7A65 !important;
-  --color-accent: #C8922A !important;
-  --color-accent-foreground: #FFFFFF !important;
-  --color-border: #CFC8B4 !important;
-  --color-input: #EDE7D6 !important;
-  --color-ring: #123D2D !important;
-  --color-tree-connector: #1a4a35 !important;
-  --color-tree-connector-active: #123D2D !important;
-  --color-tree-spouse: #B07D20 !important;
-  --color-tree-spouse-active: #936126 !important;
-  --color-tree-junction: #1a4a35 !important;
-  --color-tree-glow: rgba(26, 74, 53, 0.10) !important;
-  --shadow-tree-card: 0 1px 4px rgba(18, 61, 45, 0.10), 0 0 0 1.5px #CFC8B4 !important;
+  /* Override every CSS custom property to the light archival palette */
+  --color-background: #FAF3E3 !important;
+  --color-foreground: #241A13 !important;
+  --color-card: #FAF3E3 !important;
+  --color-card-foreground: #241A13 !important;
+  --color-popover: #FDF8EC !important;
+  --color-popover-foreground: #241A13 !important;
+  --color-primary: #3B2618 !important;
+  --color-primary-foreground: #FAF3E3 !important;
+  --color-secondary: #E6D5B6 !important;
+  --color-secondary-foreground: #241A13 !important;
+  --color-muted: #E8D9BC !important;
+  --color-muted-foreground: #5E4D3C !important;
+  --color-accent: #DFCCA6 !important;
+  --color-accent-foreground: #241A13 !important;
+  --color-border: #C5B08E !important;
+  --color-input: #B59C78 !important;
+  --color-ring: #3B2618 !important;
+  --color-tree-connector: #4A3B30 !important;
+  --color-tree-connector-active: #241A13 !important;
+  --color-tree-spouse: #6E5438 !important;
+  --color-tree-spouse-active: #8C5E2A !important;
+  --color-tree-junction: #4A3B30 !important;
+  --color-tree-glow: rgba(140, 94, 42, 0.12) !important;
+  --color-sketch-stroke: #3D3026 !important;
+  --shadow-tree-card: 0 2px 6px rgba(59, 38, 24, 0.10) !important;
 }
 
-/* Force ReactFlow background to ivory in PDF mode */
+/* Force ReactFlow background to warm archival ivory in PDF mode */
 .pdf-export-mode .react-flow,
 .pdf-export-mode .react-flow__renderer,
 .pdf-export-mode .react-flow__background {
-  background-color: #F7F2E7 !important;
+  background-color: #FAF3E3 !important;
 }
 
-/* Force every card/node to light ivory background with green border */
+/* Force every card/node to light archival ink/ivory */
 .pdf-export-mode .react-flow__node > *,
 .pdf-export-mode [class*="bg-card"],
 .pdf-export-mode [class*="bg-background"] {
-  background-color: #FDFAF4 !important;
-  color: #1C2E26 !important;
+  background-color: #FAF3E3 !important;
+  color: #241A13 !important;
 }
 
 /* Remove all dark gradients and overlays from image sections */
@@ -354,14 +455,14 @@
 
 /* Ensure dark bg for initials placeholder stays readable */
 .pdf-export-mode [class*="bg-primary"] {
-  background-color: #123D2D !important;
-  color: #F5EFE0 !important;
+  background-color: #3B2618 !important;
+  color: #FAF3E3 !important;
 }
 
 /* Card text colours */
-.pdf-export-mode [class*="text-foreground"] { color: #1C2E26 !important; }
-.pdf-export-mode [class*="text-muted-foreground"] { color: #6B7A65 !important; }
-.pdf-export-mode [class*="text-primary"] { color: #123D2D !important; }
+.pdf-export-mode [class*="text-foreground"] { color: #241A13 !important; }
+.pdf-export-mode [class*="text-muted-foreground"] { color: #5E4D3C !important; }
+.pdf-export-mode [class*="text-primary"] { color: #3B2618 !important; }
 
 /* Hide interactive chrome in PDF: handles, minimap, controls */
 .pdf-export-mode .react-flow__handle,
@@ -369,9 +470,9 @@
 .pdf-export-mode .react-flow__minimap,
 .pdf-export-mode .react-flow__panel { display: none !important; }
 
-/* Connector edges: forest green */
+/* Connector edges: archival graphite */
 .pdf-export-mode .react-flow__edge-path {
-  stroke: #1a4a35 !important;
+  stroke: #4A3B30 !important;
   stroke-width: 2px !important;
 }
 

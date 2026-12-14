@@ -20,7 +20,7 @@ import { CoupleContainerNode } from './couple-container-node';
 import { GenerationLaneNode } from './generation-lane-node';
 import { FamilyJunctionNode } from './family-junction-node';
 import { RelationshipEdgeMemo } from './relationship-edge';
-import { TreeToolbar } from './tree-toolbar';
+import { TreeToolbar, TreeZoomDock } from './tree-toolbar';
 import { Loader2, SaveAll, AlertTriangle, RefreshCw } from 'lucide-react';
 import { TreeBackground } from './tree-background';
 import { FloatingFamilyStats } from './floating-family-stats';
@@ -53,8 +53,8 @@ function FamilyTreeCanvas() {
   const setIsEditingMember = useAppStore((s) => s.setIsEditingMember);
   const queryClient = useQueryClient();
   const { userTrees } = useUserTrees();
-  const activeTreeName =
-    userTrees.find((tree) => tree.id === activeTreeId)?.name || 'Family Tree';
+  const activeTree = userTrees.find((tree) => tree.id === activeTreeId);
+  const activeTreeName = activeTree?.name || 'Family Tree';
 
   const { isSyncing, hasConflict, pendingChanges } = useTreeCollaboration(
     activeTreeId,
@@ -169,8 +169,8 @@ function FamilyTreeCanvas() {
 
   if (error) {
     return (
-      <div className="w-full h-full flex items-center justify-center p-4">
-        <div className="p-8 bg-card border rounded-lg text-center max-w-md shadow-sm">
+      <div className="archival-paper-canvas w-full h-full flex items-center justify-center p-4">
+        <div className="archival-card p-8 rounded-lg text-center max-w-md relative z-10">
           <h3 className="text-lg font-medium text-destructive mb-2">
             Error Loading Tree
           </h3>
@@ -183,7 +183,7 @@ function FamilyTreeCanvas() {
           <button
             type="button"
             onClick={() => refetch()}
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 shadow-sm"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 shadow-sm cursor-pointer"
           >
             <RefreshCw className="h-4 w-4" />
             Try again
@@ -197,40 +197,47 @@ function FamilyTreeCanvas() {
   const isFilteredEmpty = !isTreeEmpty && treeMembers.length === 0;
 
   return (
-    <div className="w-full h-full flex flex-col relative overflow-hidden bg-background">
+    <div className="archival-paper-canvas w-full h-full flex flex-col relative overflow-hidden">
       {!isTreeEmpty && (
-        <div data-toolbar className="w-full z-10 p-4 pb-0 flex flex-col gap-3 pointer-events-none">
-          {/* Main Toolbar */}
-          <div className="flex flex-col 2xl:flex-row items-stretch 2xl:items-center justify-between w-full gap-3 pointer-events-auto">
-            {/* Left Section */}
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2 w-full 2xl:w-auto bg-card p-2 rounded-lg border border-border shadow-sm">
-              <MemberSearch />
+        <div
+          data-toolbar
+          className="w-full z-20 p-3 sm:p-4 pb-0 flex flex-col gap-2.5 pointer-events-none"
+        >
+          {/* Main Floating Archival Toolbar */}
+          <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between w-full gap-2.5 pointer-events-auto">
+            {/* Left Filter & Snapshot Pill */}
+            <div className="archival-pill flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full xl:w-auto px-2.5 py-2 rounded-xl">
+              <div className="flex-1 min-w-0">
+                <MemberSearch />
+              </div>
               <GenerationFilter />
-              <div className="hidden lg:block h-6 w-px bg-border/50" />
-              <FloatingFamilyStats
-                totalMembers={treeMembers.length}
-                generations={generations.length}
-              />
+              <div className="hidden lg:block h-5 w-px bg-border/70" />
+              <div className="hidden sm:block">
+                <FloatingFamilyStats
+                  totalMembers={treeMembers.length}
+                  generations={generations.length}
+                />
+              </div>
             </div>
 
-            {/* Right Section */}
-            <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 w-full 2xl:w-auto justify-start 2xl:justify-end pointer-events-auto">
+            {/* Right Actions & Sync Cluster */}
+            <div className="flex flex-wrap items-center gap-2 justify-between sm:justify-end pointer-events-auto">
               <div className="flex flex-wrap items-center gap-2">
                 {hasConflict && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-destructive/10 text-destructive text-sm font-medium rounded-full border border-destructive/20 shadow-sm">
-                    <AlertTriangle className="w-4 h-4" />
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-destructive/10 text-destructive text-xs font-medium rounded-full border border-destructive/25 shadow-xs">
+                    <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Conflict</span>
                   </div>
                 )}
                 {!hasConflict && pendingChanges.length > 0 && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 text-accent text-sm font-medium rounded-full border border-accent/20 shadow-sm">
-                    <SaveAll className="w-4 h-4" />
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary text-foreground text-xs font-medium rounded-full border border-border shadow-xs">
+                    <SaveAll className="w-3.5 h-3.5" />
                     <span>{pendingChanges.length} Pending</span>
                   </div>
                 )}
                 {isSyncing && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20 shadow-sm">
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-card/90 text-foreground text-xs font-medium rounded-full border border-border shadow-xs">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>Syncing</span>
                   </div>
                 )}
@@ -239,16 +246,14 @@ function FamilyTreeCanvas() {
             </div>
           </div>
 
-          {/* Version Selector (docked right below toolbar) */}
-          <div className="flex justify-start 2xl:justify-end w-full pointer-events-auto">
+          {/* Version Selector (docked cleanly below toolbar) */}
+          <div className="flex justify-start xl:justify-end w-full pointer-events-auto">
             <TreeVersionsDropdown />
           </div>
         </div>
       )}
 
-      <div
-        className={`flex-1 relative w-full h-full ${!isTreeEmpty ? 'mt-8' : ''}`}
-      >
+      <div className="flex-1 relative w-full h-full">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -270,7 +275,8 @@ function FamilyTreeCanvas() {
           onlyRenderVisibleElements={true}
         >
           <GlobalGlowController />
-          <TreeBackground />
+          <TreeBackground treeName={activeTreeName} />
+          {!isTreeEmpty && <TreeZoomDock />}
 
           <AnimatePresence>
             {isTreeEmpty && (
@@ -279,12 +285,12 @@ function FamilyTreeCanvas() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-sm pointer-events-none"
+                className="absolute inset-0 z-50 flex items-center justify-center bg-background/60 backdrop-blur-sm pointer-events-none p-4"
               >
-                <div className="bg-card border border-border shadow-lg rounded-lg p-8 max-w-md w-full text-center pointer-events-auto">
-                  <div className="w-20 h-20 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-6">
+                <div className="archival-card rounded-lg p-8 max-w-md w-full text-center pointer-events-auto">
+                  <div className="w-16 h-16 mx-auto bg-secondary rounded-full border border-border flex items-center justify-center mb-6">
                     <svg
-                      className="w-10 h-10 text-primary"
+                      className="w-8 h-8 text-primary"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -292,28 +298,28 @@ function FamilyTreeCanvas() {
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        strokeWidth={2}
+                        strokeWidth={1.8}
                         d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
                       />
                     </svg>
                   </div>
-                  <h2 className="text-xl font-semibold mb-3 tracking-tight">
-                    Your family tree is empty
+                  <h2 className="text-xl font-serif font-semibold mb-3 tracking-tight">
+                    Your family archive is empty
                   </h2>
                   <p className="text-sm text-muted-foreground mb-8">
-                    Start building your family legacy by adding the first member
+                    Start building your family archive by adding the first member
                     or setting up a generation.
                   </p>
                   <div className="flex flex-col gap-3">
                     <button
                       onClick={handleCreateGeneration}
-                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 rounded-md text-sm font-medium transition-colors"
+                      className="w-full bg-primary text-primary-foreground hover:bg-primary/90 h-10 rounded-md text-sm font-medium transition-colors cursor-pointer"
                     >
                       Create Generation
                     </button>
                     <button
                       onClick={handleAddFirstMember}
-                      className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 rounded-md text-sm font-medium transition-colors"
+                      className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/80 h-10 rounded-md text-sm font-medium transition-colors cursor-pointer border border-border/60"
                     >
                       Add First Member
                     </button>
@@ -328,10 +334,10 @@ function FamilyTreeCanvas() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none"
+                className="absolute inset-0 z-40 flex items-center justify-center pointer-events-none p-4"
               >
-                <div className="bg-card border border-border shadow-lg rounded-lg px-5 py-4 text-center">
-                  <h2 className="text-base font-semibold">
+                <div className="archival-card rounded-lg px-5 py-4 text-center">
+                  <h2 className="text-base font-serif font-semibold">
                     No members in selected generations
                   </h2>
                   <p className="text-sm text-muted-foreground mt-1">

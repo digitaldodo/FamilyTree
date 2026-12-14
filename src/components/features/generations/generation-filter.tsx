@@ -58,11 +58,11 @@ export function GenerationFilter() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="w-full md:w-auto min-w-[180px] justify-between"
+          className="w-full sm:w-auto min-w-[150px] justify-between h-9"
         >
-          <span className="flex items-center gap-2 text-sm font-normal">
-            <Filter className="w-4 h-4 text-muted-foreground" />
-            {displayText}
+          <span className="flex items-center gap-2 text-xs sm:text-sm font-normal truncate">
+            <Filter className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+            <span className="truncate">{displayText}</span>
           </span>
         </Button>
       </DropdownMenuTrigger>

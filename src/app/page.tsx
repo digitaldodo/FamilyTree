@@ -1,16 +1,18 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Shield, Image as ImageIcon, Users } from 'lucide-react';
+import { SmritiWordmark } from '@/components/brand/smriti-wordmark';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans overflow-hidden">
+    <div className="archival-paper-canvas min-h-screen text-foreground font-sans overflow-hidden">
       {/* Navigation */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-md sticky top-0 z-50">
+      <header className="border-b border-border/70 bg-card/85 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <Link href="/" aria-label="FamilyLegacy home" className="flex items-center gap-2">
-            <Image src="/logo.png" alt="FamilyLegacy" width={32} height={32} className="w-8 h-8 object-contain rounded-md" />
-            <span className="font-semibold text-lg tracking-tight">FamilyLegacy</span>
+          <Link href="/" aria-label="Smriti home" className="inline-flex items-center gap-2.5 rounded-md py-0.5 focus-ring">
+            <SmritiWordmark size="sm" showStroke />
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground hidden sm:inline">
+              Smriti
+            </span>
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/login" className="text-sm font-medium hover:text-primary transition-colors">
@@ -97,14 +99,14 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-background border-t border-border/50 py-12">
+      <footer className="bg-card/80 border-t border-border/70 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2 opacity-80">
-            <Image src="/logo.png" alt="FamilyLegacy" width={24} height={24} className="rounded-md" />
-            <span className="font-semibold text-sm">FamilyLegacy</span>
+          <div className="flex items-center gap-2.5 opacity-90">
+            <SmritiWordmark size="sm" />
+            <span className="font-medium text-xs uppercase tracking-[0.18em] text-muted-foreground">Smriti</span>
           </div>
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} FamilyLegacy. Made for the stories that stay with us.
+            © {new Date().getFullYear()} Smriti. Made for the stories that stay with us.
           </p>
           <div className="flex gap-6">
             <Link href="/login" className="text-sm text-muted-foreground hover:text-foreground">Sign In</Link>

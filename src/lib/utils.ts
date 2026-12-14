@@ -16,10 +16,10 @@ export function successResponse(data: any, message = 'Operation successful', sta
 }
 
 export function constructMetadata({
-  title = "FamilyTree - Uncover Your Ancestry",
-  description = "A modern, beautiful SaaS platform to build, visualize, and share your family history with ease.",
-  image = "/globe.svg",
-  icons = "/favicon.ico",
+  title = "Smriti (स्मृति) — Preserve Your Family Story",
+  description = "A living digital family archive to build, visualize, and share your family history across generations.",
+  image,
+  icons = "/icon.png",
 }: {
   title?: string;
   description?: string;
@@ -32,7 +32,7 @@ export function constructMetadata({
     openGraph: {
       title,
       description,
-      images: [{ url: image }],
+      ...(image ? { images: [{ url: image }] } : {}),
     },
     icons,
     metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),

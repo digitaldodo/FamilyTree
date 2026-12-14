@@ -3,6 +3,7 @@
 import { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Handle, Position } from '@xyflow/react';
+import { GraphiteJunctionDot } from './archival-sketch-elements';
 
 function FamilyJunctionNodeComponent() {
   return (
@@ -11,7 +12,7 @@ function FamilyJunctionNodeComponent() {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.8 }}
       transition={{ duration: 0.15, ease: 'easeOut' }}
-      className="relative flex items-center justify-center w-4 h-4"
+      className="relative flex items-center justify-center w-3 h-3 pointer-events-none"
     >
       {/* Target handle for incoming parent connections */}
       <Handle
@@ -21,8 +22,8 @@ function FamilyJunctionNodeComponent() {
         className="opacity-0 w-1 h-1 pointer-events-none"
       />
 
-      {/* The visible junction dot with high-contrast token */}
-      <div className="opacity-0 w-0 h-0" />
+      {/* Organic hand-drawn graphite ink knot */}
+      <GraphiteJunctionDot />
 
       {/* Source handle for outgoing child connections */}
       <Handle

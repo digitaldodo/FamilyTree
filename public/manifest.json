@@ -1,11 +1,11 @@
 {
-  "name": "FamilyTree",
-  "short_name": "FamilyTree",
-  "description": "Preserve your family legacy across generations.",
+  "name": "Smriti",
+  "short_name": "Smriti",
+  "description": "Preserve your family archive, memories, and relationships across generations.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fbfbfa",
-  "theme_color": "#1a1612",
+  "background_color": "#EFE2C8",
+  "theme_color": "#2E1E14",
   "icons": [
     {
       "src": "/icon-192.png",

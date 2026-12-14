@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Shared Family Tree — Family Legacy',
-  description: 'View a shared family tree on Family Legacy.',
+  title: 'Shared Family Tree — Smriti',
+  description: 'View a shared family archive on Smriti.',
 };
 
 export default function PublicTreeLayout({
